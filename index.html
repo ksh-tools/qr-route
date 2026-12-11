@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0f2a22">
+<meta name="referrer" content="no-referrer">
+<title>Welkom</title>
+<style>
+  :root {
+    --nacht: #0f2a22;
+    --nacht2: #163b2f;
+    --rood: #b3172b;
+    --rood-donker: #7d0f1e;
+    --groen: #1d6b47;
+    --groen-donker: #124a31;
+    --goud: #e7b84a;
+    --goud-licht: #f6dc8f;
+    --papier: #fffaf1;
+    --tekst: #2b211c;
+    --zacht: #6e625a;
+    --rand: #eadfcd;
+    --kop: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.5;
+    color: var(--tekst);
+    min-height: 100vh;
+    background:
+      radial-gradient(ellipse at 50% -10%, rgba(231,184,74,.25), transparent 55%),
+      radial-gradient(circle at 15% 30%, rgba(255,255,255,.05) 0 2px, transparent 3px) 0 0 / 60px 60px,
+      radial-gradient(circle at 70% 80%, rgba(255,255,255,.06) 0 1.5px, transparent 2.5px) 0 0 / 45px 45px,
+      linear-gradient(180deg, var(--nacht) 0%, var(--nacht2) 100%);
+    background-attachment: fixed;
+    overflow-x: hidden;
+  }
+
+  /* ---------- sneeuw ---------- */
+  #sneeuw { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  .vlok {
+    position: absolute; top: -20px; color: #fff; opacity: .8; user-select: none;
+    animation: val linear infinite;
+    text-shadow: 0 0 6px rgba(255,255,255,.6);
+  }
+  @keyframes val {
+    0%   { transform: translate(0, -20px) rotate(0deg); }
+    50%  { transform: translate(18px, 50vh) rotate(180deg); }
+    100% { transform: translate(-10px, 105vh) rotate(360deg); }
+  }
+
+  /* ---------- kop met lichtjes ---------- */
+  header {
+    position: relative; z-index: 1;
+    color: #fff; text-align: center;
+    padding: calc(30px + env(safe-area-inset-top)) 16px 30px;
+  }
+  .slinger {
+    position: absolute; left: 0; right: 0; top: calc(6px + env(safe-area-inset-top));
+    height: 26px; display: flex; justify-content: space-around; padding: 0 8px;
+  }
+  .slinger::before {
+    content: ""; position: absolute; left: -5%; right: -5%; top: -14px; height: 26px;
+    border-bottom: 2px solid rgba(20,20,20,.55); border-radius: 0 0 50% 50% / 0 0 100% 100%;
+  }
+  .lampje {
+    width: 9px; height: 14px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    margin-top: 6px; position: relative;
+    animation: twinkel 1.6s ease-in-out infinite;
+  }
+  .lampje::before { content: ""; position: absolute; top: -4px; left: 2px; width: 5px; height: 5px; background: #333; border-radius: 1px; }
+  .lampje:nth-child(4n+1) { background: #ff4d5e; color: #ff4d5e; }
+  .lampje:nth-child(4n+2) { background: #ffd34d; color: #ffd34d; animation-delay: .4s; }
+  .lampje:nth-child(4n+3) { background: #4dd9ff; color: #4dd9ff; animation-delay: .8s; }
+  .lampje:nth-child(4n)   { background: #6dff8a; color: #6dff8a; animation-delay: 1.2s; }
+  .lampje:nth-child(odd) { margin-top: 10px; }
+  @keyframes twinkel {
+    0%, 100% { opacity: 1; box-shadow: 0 0 10px 2px currentColor; }
+    50% { opacity: .45; box-shadow: 0 0 2px 0 currentColor; }
+  }
+  header .ster {
+    display: block; font-size: 2rem; line-height: 1; color: var(--goud);
+    text-shadow: 0 0 18px rgba(231,184,74,.9);
+    animation: gloei 3s ease-in-out infinite;
+  }
+  @keyframes gloei { 50% { text-shadow: 0 0 4px rgba(231,184,74,.4); transform: scale(.94); } }
+  header h1 {
+    margin: 6px 0 0; font-family: var(--kop); font-weight: 700;
+    font-size: clamp(1.8rem, 8vw, 2.5rem); letter-spacing: .01em;
+    background: linear-gradient(180deg, #fff 30%, var(--goud-licht) 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    text-shadow: 0 2px 18px rgba(0,0,0,.35);
+  }
+  header .ondertitel { margin-top: 2px; font-size: .9rem; letter-spacing: .25em; text-transform: uppercase; color: var(--goud-licht); opacity: .85; }
+
+  /* ---------- kaart ---------- */
+  main {
+    position: relative; z-index: 1;
+    background: var(--papier);
+    border-radius: 22px 22px 0 0;
+    min-height: calc(100vh - 150px);
+    padding: 30px 20px calc(36px + env(safe-area-inset-bottom));
+    max-width: 640px;
+    margin: 0 auto;
+    box-shadow: 0 -8px 40px rgba(0,0,0,.35);
+  }
+  main::before {
+    /* zuurstokrand */
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 9px;
+    border-radius: 22px 22px 0 0;
+    background: repeating-linear-gradient(-45deg, var(--rood) 0 12px, #fff 12px 24px);
+  }
+  @media (min-width: 680px) { main { border-radius: 22px; margin-bottom: 40px; min-height: 0; } }
+
+  h2 { font-family: var(--kop); font-size: 1.55rem; line-height: 1.2; margin: 0 0 .5em; color: var(--rood-donker); }
+  h3 { font-size: 1rem; margin: 1.6em 0 .5em; text-transform: uppercase; letter-spacing: .08em; color: var(--groen-donker); }
+  p { margin: 0 0 .9em; }
+  .klein { font-size: .88rem; color: var(--zacht); }
+  .label {
+    display: inline-block; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--rood); background: #fde8ea; border-radius: 999px; padding: 3px 10px; margin-bottom: 10px;
+  }
+
+  .vraag {
+    position: relative;
+    background: #fff;
+    border: 1px solid var(--rand);
+    border-radius: 14px;
+    padding: 18px 18px 16px;
+    margin: 0 0 20px;
+    white-space: pre-line;
+    box-shadow: 0 6px 18px rgba(80,50,20,.08);
+  }
+  .vraag::after {
+    content: "❄"; position: absolute; right: 12px; top: 8px; color: #c9d9e6; font-size: 1.1rem;
+  }
+
+  /* vraagtekst handgeschreven, met rode beginletter */
+  .vraag.opdracht {
+    font-family: "Snell Roundhand", "Apple Chancery", "Segoe Script", "Brush Script MT", cursive;
+    font-size: 22px; line-height: 34px; color: #3b2a22;
+    padding: 16px 18px 18px;
+    background: #ffffff;
+    border-color: #f3ece0;
+    box-shadow: 0 4px 14px rgba(80,50,20,.05);
+  }
+  .vraag.opdracht::first-letter {
+    float: left; font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif; font-weight: 700; font-style: normal;
+    font-size: 64px; line-height: 58px; padding: 6px 8px 0 0; color: var(--rood); text-shadow: 1px 1px 0 var(--goud);
+  }
+  .vraag.opdracht::after { content: "🎄"; top: auto; bottom: 6px; right: 10px; font-size: 18px; }
+
+  form { display: flex; gap: 8px; flex-wrap: wrap; }
+  input[type=text] {
+    flex: 1 1 180px; min-width: 0;
+    font-size: 1.15rem;  /* 16px of meer: iOS zoomt dan niet in */
+    padding: 14px 16px;
+    border: 1px solid #efe7da;
+    border-radius: 12px;
+    background: #fff; color: #5a4d44; font-weight: 400;
+    box-shadow: 0 1px 4px rgba(60,40,20,.05);
+    transition: border-color .2s, box-shadow .2s;
+  }
+  input[type=text]::placeholder { color: #c4b8a8; }
+  input[type=text]:focus { outline: none; border-color: var(--goud); box-shadow: 0 0 0 4px rgba(231,184,74,.25); }
+  input.schud { animation: schud .4s; border-color: var(--rood); }
+  @keyframes schud { 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
+
+  button, .knop {
+    display: inline-block; font: inherit; font-weight: 700;
+    padding: 14px 20px; border-radius: 12px; border: 0;
+    background: linear-gradient(180deg, #d21f36, var(--rood-donker));
+    color: #fff; text-decoration: none; text-align: center; cursor: pointer;
+    box-shadow: 0 4px 0 #5a0a15, 0 8px 16px rgba(125,15,30,.3);
+    -webkit-tap-highlight-color: transparent;
+    transition: transform .08s, box-shadow .08s;
+  }
+  button:active, .knop:active { transform: translateY(3px); box-shadow: 0 1px 0 #5a0a15, 0 3px 8px rgba(125,15,30,.3); }
+  .knop.groen { background: linear-gradient(180deg, #27875a, var(--groen-donker)); box-shadow: 0 4px 0 #0b3020, 0 8px 16px rgba(18,74,49,.3); }
+  .knop.licht { background: transparent; color: var(--groen-donker); border: 2px solid #cfe0d6; box-shadow: none; }
+  .knoppen { display: flex; flex-direction: column; gap: 12px; margin-top: 24px; }
+
+  .melding { margin: 14px 0 0; padding: 12px 14px; border-radius: 12px; }
+  .melding.fout { background: #fdecee; color: var(--rood-donker); }
+  .melding.info { background: #eef5f0; color: var(--groen-donker); }
+  .melding.waarschuwing { background: #fff4dc; color: #6b4a00; }
+
+  .hints { margin: 18px 0 0; padding: 0; list-style: none; }
+  .hints li {
+    background: #fff8e3; border: 1px solid #f1dfa9; border-radius: 12px;
+    padding: 10px 14px 10px 44px; margin-bottom: 8px; position: relative;
+    animation: erin .35s ease-out;
+  }
+  .hints li::before { content: "💡"; position: absolute; left: 14px; top: 10px; }
+  .hints li b { color: #8a6100; }
+  @keyframes erin { from { opacity: 0; transform: translateY(8px); } }
+  .teller { color: var(--zacht); font-size: .9rem; margin-top: 10px; }
+
+  /* pakje met het getal */
+  .getal-groot {
+    position: relative; text-align: center; margin: 26px auto 22px; max-width: 260px;
+    padding: 26px 18px 20px; color: #fff; border-radius: 16px;
+    background:
+      linear-gradient(90deg, transparent 44%, var(--goud) 44% 56%, transparent 56%),
+      linear-gradient(180deg, #d21f36, var(--rood-donker));
+    box-shadow: 0 12px 26px rgba(125,15,30,.35);
+    animation: pop .6s cubic-bezier(.2,1.6,.4,1);
+  }
+  .getal-groot::before {
+    content: "🎀"; position: absolute; top: -26px; left: 50%; transform: translateX(-50%); font-size: 2.6rem;
+  }
+  .getal-groot span { display: block; font-size: .85rem; letter-spacing: .15em; text-transform: uppercase; opacity: .9; }
+  .getal-groot strong {
+    display: inline-block; font-family: var(--kop); font-size: 3.6rem; line-height: 1.05;
+    background: var(--papier); color: var(--rood-donker); border-radius: 12px; padding: 2px 18px; margin-top: 6px;
+  }
+  @keyframes pop { from { transform: scale(.4) rotate(-8deg); opacity: 0; } }
+
+  .plek {
+    border-radius: 14px; padding: 16px 18px 16px 52px; position: relative;
+    background: linear-gradient(180deg, #fffdf5, #fff6dc);
+    border: 2px solid var(--goud);
+    white-space: pre-line;
+  }
+  .plek::before { content: "🧭"; position: absolute; left: 16px; top: 15px; font-size: 1.3rem; }
+  .plek b { display: block; color: #8a6100; margin-bottom: 4px; }
+
+  /* verzamelde getallen als ballen */
+  .rij { display: grid; gap: 8px; margin: 12px 0 4px; }
+  .vakje {
+    aspect-ratio: 1; border-radius: 50%; position: relative;
+    background: radial-gradient(circle at 35% 30%, #fff, #eee6da 70%);
+    border: 2px dashed #d8ccb8;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 1.1rem; color: #b5a893; margin-top: 8px;
+  }
+  .vakje::before {
+    content: ""; position: absolute; top: -7px; left: 50%; transform: translateX(-50%);
+    width: 30%; height: 7px; border-radius: 2px 2px 0 0; background: #b8b0a3;
+  }
+  .vakje small { font-weight: 600; font-size: .6rem; opacity: .8; line-height: 1; }
+  .vakje.vol { border: 0; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.3); }
+  .vakje.vol::before { background: linear-gradient(90deg, #c9952a, var(--goud-licht), #c9952a); }
+  .vakje.vol:nth-child(3n+1) { background: radial-gradient(circle at 35% 30%, #ff8a97, var(--rood) 55%, var(--rood-donker)); }
+  .vakje.vol:nth-child(3n+2) { background: radial-gradient(circle at 35% 30%, #7fe0ad, var(--groen) 55%, var(--groen-donker)); }
+  .vakje.vol:nth-child(3n)   { background: radial-gradient(circle at 35% 30%, #fff1bf, #d9a43b 55%, #9b6f14); }
+
+  .voortgang { height: 10px; border-radius: 99px; background: #efe6d6; overflow: hidden; margin: 6px 0 2px; }
+  .voortgang i { display: block; height: 100%; border-radius: 99px;
+    background: repeating-linear-gradient(-45deg, var(--rood) 0 8px, #e8475a 8px 16px); transition: width .6s; }
+
+  .eind {
+    position: relative; overflow: hidden;
+    background: radial-gradient(circle at 50% 0%, #2a7d55, var(--groen-donker) 70%);
+    color: #fff; border-radius: 18px; padding: 26px 20px 24px; text-align: center;
+    white-space: pre-line; font-size: 1.15rem;
+    box-shadow: 0 14px 30px rgba(18,74,49,.35); border: 3px solid var(--goud);
+  }
+  .eind .pakje { font-size: 3.4rem; display: block; margin-bottom: 8px; animation: wiebel 2.2s ease-in-out infinite; }
+  @keyframes wiebel { 0%,100% { transform: rotate(0); } 10% { transform: rotate(-10deg); } 20% { transform: rotate(10deg); } 30% { transform: rotate(-6deg); } 40% { transform: rotate(0); } }
+
+  details.uitleg { margin-top: 26px; }
+  details.uitleg summary { cursor: pointer; color: var(--groen-donker); font-weight: 700; padding: 6px 0; }
+  details.uitleg .vraag { margin-top: 8px; }
+  .verborgen { display: none; }
+
+  /* onderweg: adventskalenderdeurtje */
+  .deur { position: relative; margin: 18px auto 12px; width: 190px; height: 220px; border-radius: 14px; perspective: 700px;
+    background: var(--groen-donker); box-shadow: inset 0 0 0 3px var(--goud), 0 12px 26px rgba(18,74,49,.35);
+    color: var(--goud-licht); text-align: center; display: flex; flex-direction: column; justify-content: center; padding: 10px; }
+  .deur .wat { font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; }
+  .deur .naam { font-family: var(--kop); font-size: 2.1rem; font-weight: 700; line-height: 1.1; overflow-wrap: anywhere; }
+  .deur .luik { position: absolute; inset: 0; border-radius: 14px; transform-origin: 0 50%;
+    background: repeating-linear-gradient(45deg, #c21c30 0 14px, #a8152a 14px 28px); box-shadow: inset 0 0 0 3px var(--goud);
+    display: flex; align-items: center; justify-content: center; font-family: var(--kop); font-size: 4.5rem; font-weight: 700;
+    color: var(--goud-licht); text-shadow: 0 2px 0 #5a0a15; animation: deurOpen 1.4s .6s ease-in-out forwards; }
+  @keyframes deurOpen { to { transform: rotateY(-118deg); } }
+  .route { text-align: center; color: var(--zacht); margin: 6px 0 0; }
+
+  /* scannen: camera in een pakje */
+  .pak-cam { position: relative; margin: 38px auto 10px; width: min(100%, 320px); aspect-ratio: 1; border-radius: 12px;
+    background: linear-gradient(135deg, #5b5148, #2c2622 60%, #4a423b); box-shadow: 0 0 0 4px var(--rood), 0 12px 26px rgba(125,15,30,.3); }
+  .pak-cam video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 12px; }
+  .pak-cam .lint-v, .pak-cam .lint-h { position: absolute; background: var(--rood); opacity: .9; pointer-events: none; }
+  .pak-cam .lint-v { left: 50%; width: 16px; margin-left: -8px; top: -4px; bottom: -4px;
+    -webkit-mask: linear-gradient(#000 0 22%, transparent 22% 78%, #000 78%); mask: linear-gradient(#000 0 22%, transparent 22% 78%, #000 78%); }
+  .pak-cam .lint-h { top: 50%; height: 16px; margin-top: -8px; left: -4px; right: -4px;
+    -webkit-mask: linear-gradient(90deg, #000 0 22%, transparent 22% 78%, #000 78%); mask: linear-gradient(90deg, #000 0 22%, transparent 22% 78%, #000 78%); }
+  .pak-cam .strik { position: absolute; left: 50%; top: -34px; margin-left: -26px; font-size: 52px; line-height: 1; pointer-events: none; }
+  .pak-cam .cam-tekst { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center;
+    padding: 30px; color: #fff; font-size: .95rem; }
+  .pak-cam.gevonden { box-shadow: 0 0 0 6px var(--goud), 0 12px 26px rgba(125,15,30,.3); }
+  .scanuitleg { text-align: center; color: var(--zacht); font-size: .95rem; margin: 8px 0 0; }
+  @media (prefers-reduced-motion: reduce) { .deur .luik { animation: none; transform: rotateY(-118deg); } }
+
+  /* slotscherm: neutraal, zonder versiering */
+  body.slot { background: #f3f3f1; }
+  body.slot header, body.slot #sneeuw { display: none; }
+  body.slot main { margin-top: 12vh; }
+  body.slot main::before { display: none; }
+  body.slot input[type=password] { flex: 1 1 180px; min-width: 0; font-size: 1.15rem; padding: 14px 16px; border: 1px solid #d9d9d4; border-radius: 12px; background: #fff; }
+  body.slot button { background: #3b3b38; box-shadow: none; }
+  body.slot form { display: flex; flex-wrap: wrap; gap: 10px; }
+
+  /* foto in een bal */
+  .haak { width: 46px; height: 13px; margin: 4px auto -2px; border-radius: 4px 4px 0 0;
+    background: linear-gradient(90deg, #c9952a, var(--goud-licht), #c9952a); position: relative; }
+  .haak::before { content: ""; position: absolute; left: 50%; top: -12px; width: 16px; height: 14px; margin-left: -8px;
+    border: 2px solid #c9952a; border-bottom: 0; border-radius: 50% 50% 0 0; }
+  .bal { position: relative; width: min(62vw, 220px); aspect-ratio: 1; margin: 0 auto 18px; border-radius: 50%; overflow: hidden;
+    box-shadow: 0 14px 30px rgba(125,15,30,.35), inset 0 0 0 6px var(--goud); animation: schommel 5s ease-in-out infinite; transform-origin: 50% -20px; }
+  .bal .beeld { position: absolute; inset: -12px; background-repeat: no-repeat; background-position: 50% 42%; background-size: auto 125%; filter: blur(3px); }
+  .bal::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: inset 0 0 0 6px var(--goud);
+    background: radial-gradient(circle at 32% 26%, rgba(255,255,255,.6), transparent 32%), radial-gradient(circle, transparent 55%, rgba(125,15,30,.45)); }
+  @keyframes schommel { 0%,100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
+  .met-foto h2 { text-align: center; }
+  .bal.scherp .beeld { inset: -8px; filter: blur(4px); background-size: cover; background-position: 50% 50%; }
+  .startbal { margin-top: 6px; }
+
+  /* achtergrond: zilveren ballen aan draadjes */
+  main.zilver { overflow: hidden; }
+  main.zilver > * { position: relative; z-index: 1; }
+  main.zilver > .ballen { position: absolute; inset: 9px 0 0 0; z-index: 0; pointer-events: none;
+    -webkit-mask-image: linear-gradient(180deg, #000 0, #000 230px, transparent 300px); mask-image: linear-gradient(180deg, #000 0, #000 230px, transparent 300px); }
+  .zbal { position: absolute; top: 0; transform-origin: 50% 0; animation: zwaai 5s ease-in-out infinite; }
+  .zbal .draad { width: 1px; margin: 0 auto; background: linear-gradient(#e9ecef, #aeb4bb); }
+  .zbal .kogel { position: relative; border-radius: 50%;
+    background: radial-gradient(circle at 34% 28%, #ffffff 0, #f4f6f8 9%, #c9ced4 28%, #8c939b 52%, #59606a 72%, #9aa1a9 88%, #dfe3e7 100%);
+    box-shadow: 0 6px 12px rgba(40,45,55,.25); }
+  .zbal .kogel::before { content: ""; position: absolute; left: 50%; top: -10%; width: 26%; height: 16%; transform: translateX(-50%);
+    border-radius: 2px 2px 0 0; background: linear-gradient(90deg, #8c939b, #eef0f2, #8c939b); }
+  .zbal .kogel::after { content: ""; position: absolute; left: 22%; top: 16%; width: 22%; height: 14%; border-radius: 50%;
+    background: rgba(255,255,255,.9); filter: blur(1.5px); transform: rotate(-30deg); }
+  main.zilver .ballen-ruimte { height: 190px; }
+  main.zilver .label { background: rgba(253,232,234,.95); }
+  main.zilver h2 { text-shadow: 0 0 8px #fffaf1, 0 0 16px #fffaf1; }
+
+  /* slinger met versieringen */
+  .lint-slinger { position: relative; height: 210px; margin: 4px -20px 4px; }
+  .lint-slinger svg { position: absolute; left: 0; top: 0; width: 100%; height: 70px; overflow: visible; }
+  .lint-slinger .strik { position: absolute; left: 50%; top: 0; transform: translateX(-50%); font-size: 34px; z-index: 3; }
+  .hanger { position: absolute; transform-origin: 50% 0; animation: zwaai 4s ease-in-out infinite; }
+  .hanger:nth-of-type(odd) { animation-duration: 4.6s; animation-direction: reverse; }
+  @keyframes zwaai { 0%,100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+  .touw { width: 2px; margin: 0 auto; background: linear-gradient(#c9952a, #8a6100); }
+  .vers { position: relative; filter: drop-shadow(0 6px 7px rgba(80,40,10,.35)); }
+  .vers .rand, .vers .beeld, .vers .glans { position: absolute; inset: 0; }
+  .vers .rand { background: linear-gradient(135deg, var(--goud-licht), #c9952a 50%, #8a6100); }
+  .vers .beeld { inset: 5px; background-size: cover; background-position: 50% 40%; filter: sepia(.45) contrast(1.05); }
+  .vers .glans { inset: 5px; background: radial-gradient(circle at 30% 22%, rgba(255,255,255,.5), transparent 35%); }
+  .vers .dop { position: absolute; left: 50%; top: -6px; width: 16px; height: 8px; margin-left: -8px; border-radius: 2px 2px 0 0;
+    background: linear-gradient(90deg, #c9952a, var(--goud-licht), #c9952a); z-index: 1; }
+  .ster .rand, .ster .beeld, .ster .glans { clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
+  .ster .beeld { inset: 7px; }
+  .klok .rand, .klok .beeld, .klok .glans { clip-path: polygon(50% 0, 62% 4%, 71% 15%, 75% 40%, 79% 62%, 90% 78%, 100% 88%, 100% 96%, 0 96%, 0 88%, 10% 78%, 21% 62%, 25% 40%, 29% 15%, 38% 4%); }
+  .klok::after { content: ""; position: absolute; left: 50%; bottom: -7px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff1bf, #c9952a); }
+  .boom .rand, .boom .beeld, .boom .glans { clip-path: polygon(50% 0, 70% 28%, 61% 28%, 82% 56%, 70% 56%, 96% 90%, 4% 90%, 30% 56%, 18% 56%, 39% 28%, 30% 28%); }
+  .boom .rand { background: linear-gradient(135deg, #7fe0ad, var(--groen) 50%, var(--groen-donker)); }
+  .boom .beeld { inset: 6px 6px 8px; background-position: 55% 30%; }
+  .boom::after { content: ""; position: absolute; left: 50%; bottom: -2px; width: 16%; height: 12%; transform: translateX(-50%); background: #6b3a1a; }
+  .hart .rand, .hart .beeld, .hart .glans { clip-path: polygon(50% 100%, 8% 58%, 0 35%, 4% 15%, 18% 3%, 34% 2%, 50% 15%, 66% 2%, 82% 3%, 96% 15%, 100% 35%, 92% 58%); }
+  .hart .rand { background: linear-gradient(135deg, #ff8a97, var(--rood) 50%, var(--rood-donker)); }
+
+  /* confetti */
+  .confetti { position: fixed; top: -12px; width: 9px; height: 14px; z-index: 5; pointer-events: none; border-radius: 2px;
+    animation: confetti 2.6s cubic-bezier(.3,.6,.5,1) forwards; }
+  @keyframes confetti { to { transform: translate(var(--dx), 105vh) rotate(var(--rot)); opacity: .9; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    #sneeuw, .confetti { display: none; }
+  }
+</style>
+</head>
+<body class="slot">
+<div id="sneeuw" aria-hidden="true"></div>
+<header>
+  <div class="slinger" aria-hidden="true"><span class="lampje"></span><span class="lampje"></span><span class="lampje"></span><span class="lampje"></span><span class="lampje"></span><span class="lampje"></span><span class="lampje"></span><span class="lampje"></span><span class="lampje"></span><span class="lampje"></span><span class="lampje"></span><span class="lampje"></span></div>
+  <span class="ster" aria-hidden="true">★</span>
+  <h1 id="kop"></h1>
+  <div class="ondertitel" id="ondertitel"></div>
+</header>
+<main id="inhoud">
+  <noscript><p>Deze pagina werkt alleen met JavaScript aan.</p></noscript>
+</main>
+
+<script src="stations.js"></script>
+<script src="jsQR.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  // === GEDEELD BEGIN: moet letterlijk gelijk zijn in index.html en maker.html ===
+  function normaliseer(s) {
+    return String(s)
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[̀-ͯ]/g, '')
+      .replace(/[^a-z0-9]/g, '');
+  }
+
+  function cyrb53(str, seed) {
+    seed = seed || 0;
+    var h1 = 0xdeadbeef ^ seed, h2 = 0x41c6ce57 ^ seed;
+    for (var i = 0, ch; i < str.length; i++) {
+      ch = str.charCodeAt(i);
+      h1 = Math.imul(h1 ^ ch, 2654435761);
+      h2 = Math.imul(h2 ^ ch, 1597334677);
+    }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507);
+    h1 ^= Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507);
+    h2 ^= Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return 4294967296 * (2097151 & h2) + (h1 >>> 0);
+  }
+
+  function hashAntwoord(id, antwoord) {
+    return cyrb53(id + ':' + normaliseer(antwoord)).toString(36);
+  }
+  // Versleuteling: sleutel uit het wachtwoord (PBKDF2), inhoud met AES-GCM.
+  function naarB64(bytes) {
+    var s = '';
+    for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+    return btoa(s);
+  }
+
+  function uitB64(t) {
+    var s = atob(t), u = new Uint8Array(s.length);
+    for (var i = 0; i < s.length; i++) u[i] = s.charCodeAt(i);
+    return u;
+  }
+
+  function sleutelUitWachtwoord(wachtwoord, zout) {
+    var c = crypto.subtle;
+    return c.importKey('raw', new TextEncoder().encode('kp1:' + normaliseer(wachtwoord)), 'PBKDF2', false, ['deriveKey'])
+      .then(function (basis) {
+        return c.deriveKey({ name: 'PBKDF2', salt: zout, iterations: 300000, hash: 'SHA-256' },
+          basis, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+      });
+  }
+  // === GEDEELD EIND ===
+
+  var SLEUTEL = 'kp_voortgang_v1';
+  var WW_SLEUTEL = 'kp_ww_v1';
+  var MAX_FOUT = 4;
+  var FINALE_ID = 'finale';
+
+  var inhoud = document.getElementById('inhoud');
+  var KP = null;   // wordt gevuld na het ontsleutelen
+
+  // ---------- opslag ----------
+  var geheugen = null;      // reserve als localStorage niet werkt
+  var opslagKapot = false;
+  var laatsteFout = {};     // alleen in het geheugen: zelfde fout twee keer telt niet dubbel
+
+  function leeg() { return { pogingen: {}, klaar: {} }; }
+
+  function laad() {
+    try {
+      var t = window.localStorage.getItem(SLEUTEL);
+      if (t) {
+        var d = JSON.parse(t);
+        if (d && typeof d.pogingen === 'object' && typeof d.klaar === 'object') return d;
+      }
+    } catch (e) { opslagKapot = true; }
+    return geheugen || leeg();
+  }
+
+  function bewaar(d) {
+    geheugen = d;
+    try { window.localStorage.setItem(SLEUTEL, JSON.stringify(d)); }
+    catch (e) { opslagKapot = true; }
+  }
+
+  // ---------- hulpjes ----------
+  function el(tag, attr, kinderen) {
+    var e = document.createElement(tag);
+    if (attr) {
+      for (var k in attr) {
+        if (!Object.prototype.hasOwnProperty.call(attr, k)) continue;
+        if (k === 'tekst') e.textContent = attr[k];
+        else if (k === 'klasse') e.className = attr[k];
+        else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2), attr[k]);
+        else e.setAttribute(k, attr[k]);
+      }
+    }
+    (kinderen || []).forEach(function (c) {
+      if (c == null) return;
+      e.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+    });
+    return e;
+  }
+
+  function scherm(kinderen) {
+    inhoud.innerHTML = '';
+    inhoud.className = '';
+    if (opslagKapot) {
+      inhoud.appendChild(el('p', {
+        klasse: 'melding waarschuwing',
+        tekst: 'Let op: deze browser bewaart je voortgang niet (staat privé-modus aan?). Je kunt verder, maar als je de pagina sluit, ben je je voortgang kwijt.'
+      }));
+    }
+    kinderen.forEach(function (k) { if (k) inhoud.appendChild(k); });
+    window.scrollTo(0, 0);
+  }
+
+  function zoekStation(id) {
+    for (var i = 0; i < KP.stations.length; i++) {
+      if (KP.stations[i].id === id) return { s: KP.stations[i], nr: i + 1 };
+    }
+    return null;
+  }
+
+  function aantalKlaar(d) {
+    return KP.stations.filter(function (s) { return d.klaar[s.id]; }).length;
+  }
+
+  function telwoord(n) {
+    return ['nul','een','twee','drie','vier','vijf','zes','zeven','acht','negen','tien','elf','twaalf'][n] || String(n);
+  }
+
+  function allesKlaar(d) { return aantalKlaar(d) === KP.stations.length; }
+
+  function knop(tekst, href, licht, groen) {
+    return el('a', { klasse: 'knop' + (licht ? ' licht' : '') + (groen ? ' groen' : ''), href: href, tekst: tekst });
+  }
+
+  // Slinger: rood lint met strik en vier versieringen op verschillende hoogtes.
+  function maakSlinger(lijst) {
+    var vak = el('div', { klasse: 'lint-slinger', 'aria-hidden': 'true' });
+    vak.innerHTML =
+      '<svg viewBox="0 0 320 70" preserveAspectRatio="none">' +
+      '<path d="M-5 6 Q 80 70 160 18 Q 240 70 325 6" fill="none" stroke="#7d0f1e" stroke-width="9" stroke-linecap="round"/>' +
+      '<path d="M-5 4 Q 80 66 160 15 Q 240 66 325 4" fill="none" stroke="#d21f36" stroke-width="5" stroke-linecap="round"/></svg>';
+    vak.appendChild(el('span', { klasse: 'strik', tekst: '🎀' }));
+    var opmaak = [ // [links %, maat, touwlengte, top]
+      [13, 84, 28, 22], [37, 76, 44, 34], [63, 74, 44, 34], [87, 80, 28, 22]
+    ];
+    lijst.slice(0, 4).forEach(function (v, i) {
+      var m = opmaak[i];
+      var hanger = el('div', { klasse: 'hanger' });
+      hanger.style.left = 'calc(' + m[0] + '% - ' + (m[1] / 2) + 'px)';
+      hanger.style.top = m[3] + 'px';
+      hanger.style.width = m[1] + 'px';
+      var touw = el('div', { klasse: 'touw' });
+      touw.style.height = m[2] + 'px';
+      var beeld = el('div', { klasse: 'beeld' });
+      beeld.style.backgroundImage = 'url("' + String(v.foto).replace(/["\\]/g, '') + '")';
+      var vers = el('div', { klasse: 'vers ' + v.vorm }, [el('div', { klasse: 'rand' }), beeld, el('div', { klasse: 'glans' })]);
+      if (v.vorm === 'klok' || v.vorm === 'boom') vers.appendChild(el('div', { klasse: 'dop' }));
+      vers.style.width = m[1] + 'px';
+      vers.style.height = (v.vorm === 'boom' ? Math.round(m[1] * 1.15) : m[1]) + 'px';
+      hanger.appendChild(touw);
+      hanger.appendChild(vers);
+      vak.appendChild(hanger);
+    });
+    return vak;
+  }
+
+  // Achtergrond met zilveren ballen (vaste, maar onregelmatige verdeling).
+  function maakZilverballen() {
+    var laag = el('div', { klasse: 'ballen', 'aria-hidden': 'true' });
+    var zaad = 7;
+    function rnd() { zaad = (zaad * 9301 + 49297) % 233280; return zaad / 233280; }
+    for (var i = 0; i < 34; i++) {
+      var maat = Math.round(22 + rnd() * 34);
+      var b = el('div', { klasse: 'zbal' });
+      b.style.left = 'calc(' + (1 + (i * 29 % 98)) + '% - ' + (maat / 2) + 'px)';
+      b.style.animationDuration = (4 + rnd() * 3).toFixed(1) + 's';
+      b.style.animationDelay = (-rnd() * 5).toFixed(1) + 's';
+      var draad = el('div', { klasse: 'draad' });
+      draad.style.height = Math.round(4 + rnd() * 150) + 'px';
+      var kogel = el('div', { klasse: 'kogel' });
+      kogel.style.width = kogel.style.height = maat + 'px';
+      b.appendChild(draad);
+      b.appendChild(kogel);
+      laag.appendChild(b);
+    }
+    return laag;
+  }
+
+  function voortgang(n) {
+    var balk = el('i');
+    balk.style.width = Math.round(100 * n / KP.stations.length) + '%';
+    return el('div', { klasse: 'voortgang', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': String(KP.stations.length), 'aria-valuenow': String(n) }, [balk]);
+  }
+
+  var rustig = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function sneeuw() {
+    if (rustig) return;
+    var bak = document.getElementById('sneeuw');
+    var tekens = ['❄', '❅', '❆', '•'];
+    for (var i = 0; i < 28; i++) {
+      var v = document.createElement('span');
+      v.className = 'vlok';
+      v.textContent = tekens[i % tekens.length];
+      v.style.left = (Math.random() * 100) + '%';
+      v.style.fontSize = (8 + Math.random() * 14) + 'px';
+      v.style.opacity = (0.35 + Math.random() * 0.55).toFixed(2);
+      v.style.animationDuration = (9 + Math.random() * 12) + 's';
+      v.style.animationDelay = (-Math.random() * 20) + 's';
+      bak.appendChild(v);
+    }
+  }
+
+  function confetti(aantal) {
+    if (rustig) return;
+    var kleuren = ['#d21f36', '#e7b84a', '#27875a', '#ffffff', '#4dd9ff'];
+    for (var i = 0; i < aantal; i++) {
+      var c = document.createElement('span');
+      c.className = 'confetti';
+      c.style.left = (Math.random() * 100) + 'vw';
+      c.style.background = kleuren[i % kleuren.length];
+      c.style.setProperty('--dx', (Math.random() * 160 - 80) + 'px');
+      c.style.setProperty('--rot', (Math.random() * 900 - 450) + 'deg');
+      c.style.animationDelay = (Math.random() * 0.7) + 's';
+      c.style.animationDuration = (2 + Math.random() * 1.6) + 's';
+      document.body.appendChild(c);
+      setTimeout(function (x) { return function () { x.remove(); }; }(c), 4600);
+    }
+  }
+
+  // ---------- beginscherm ----------
+  function toonBegin() {
+    var d = laad();
+    var n = aantalKlaar(d);
+
+    var rij = el('div', { klasse: 'rij', 'aria-label': 'Verzamelde getallen' });
+    var m = KP.stations.length;
+    rij.style.gridTemplateColumns = 'repeat(' + (m <= 8 ? m : Math.ceil(m / 2)) + ', 1fr)';
+    KP.stations.forEach(function (s, i) {
+      var vol = !!d.klaar[s.id];
+      rij.appendChild(el('div', { klasse: 'vakje' + (vol ? ' vol' : '') }, [
+        el('small', { tekst: String(i + 1) }),
+        vol ? String(s.getal) : '?'
+      ]));
+    });
+
+    var waar;
+    if (d.klaar[FINALE_ID]) {
+      waar = [
+        el('div', { klasse: 'eind' }, [el('span', { klasse: 'pakje', 'aria-hidden': 'true', tekst: '🎁' }), KP.finale.tekst])
+      ];
+    } else if (allesKlaar(d)) {
+      waar = [
+        el('p', { tekst: 'Je hebt alle ' + telwoord(KP.stations.length) + ' getallen gevonden. Tijd voor de eindopdracht!' }),
+        el('div', { klasse: 'knoppen' }, [knop('★ Naar de eindopdracht', '?s=' + FINALE_ID, false, true)])
+      ];
+    } else if (n === 0) {
+      waar = [el('div', { klasse: 'plek' }, [el('b', { tekst: 'Hier begin je' }), KP.start])];
+    } else {
+      // eerste station dat nog niet klaar is; de plek staat bij het station ervoor
+      var volgende = 0;
+      while (d.klaar[KP.stations[volgende].id]) volgende++;
+      var vorige = KP.stations[volgende - 1];
+      waar = volgende === 0
+        ? [el('div', { klasse: 'plek' }, [el('b', { tekst: 'Hier begin je' }), KP.start])]
+        : [el('div', { klasse: 'plek' }, [el('b', { tekst: 'Volgende plek (' + (volgende + 1) + ' van ' + KP.stations.length + ')' }), vorige.plek])];
+      if (n > volgende) {
+        waar.push(el('p', { klasse: 'klein', tekst: 'Je hebt al ' + n + ' plekken gehad, maar nummer ' + (volgende + 1) + ' nog niet.' }));
+      }
+    }
+
+    var intro = el('p', { klasse: 'vraag', tekst: KP.intro });
+    var delen;
+    var startbal = null;
+    if (KP.startfoto && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(KP.startfoto)) {
+      var b = el('div', { klasse: 'beeld' });
+      b.style.backgroundImage = 'url("' + KP.startfoto + '")';
+      startbal = el('div', { klasse: 'startbal', 'aria-hidden': 'true' }, [el('div', { klasse: 'haak' }), el('div', { klasse: 'bal scherp' }, [b])]);
+    }
+    if (n === 0 && !d.klaar[FINALE_ID]) {
+      // nog niet begonnen: uitleg eerst
+      delen = [startbal, intro, el('div', { klasse: 'knoppen' }, [knop('Start de tocht 🎄', '?stap=onderweg', false, true)])];
+    } else {
+      // al bezig: waar ze moet zijn en de getallen eerst, uitleg ingeklapt
+      if (!d.klaar[FINALE_ID] && !allesKlaar(d)) waar.push(el('div', { klasse: 'knoppen' }, [knop('Verder: op weg naar de volgende plek', '?stap=onderweg', false, true)]));
+      delen = [startbal, el('h2', { tekst: 'Waar was ik?' })].concat(waar, [
+        el('h3', { tekst: 'Jouw ballen (' + n + ' van ' + KP.stations.length + ')' }),
+        voortgang(n),
+        rij,
+        el('details', { klasse: 'uitleg' }, [el('summary', { tekst: 'Uitleg' }), intro])
+      ]);
+    }
+    scherm(delen);
+  }
+
+  // ---------- route: onderweg en scannen ----------
+  function volgendeNr(d) {          // index van het eerste station dat nog niet klaar is, of -1
+    for (var i = 0; i < KP.stations.length; i++) if (!d.klaar[KP.stations[i].id]) return i;
+    return -1;
+  }
+  function routeTekst(i) { return i === 0 ? KP.start : KP.stations[i - 1].plek; }
+
+  function toonOnderweg() {
+    var d = laad();
+    var i = volgendeNr(d);
+    if (i === -1) { window.location.replace(allesKlaar(d) && !d.klaar[FINALE_ID] ? '?s=' + FINALE_ID : '?'); return; }
+    var s = KP.stations[i];
+    scherm([
+      el('span', { klasse: 'label', tekst: '❄ Plek ' + (i + 1) + ' van ' + KP.stations.length }),
+      el('div', { klasse: 'deur' }, [
+        el('div', { klasse: 'wat', tekst: 'Ga naar' }),
+        el('div', { klasse: 'naam', tekst: s.waar || ('Plek ' + (i + 1)) }),
+        el('div', { klasse: 'luik', 'aria-hidden': 'true', tekst: String(i + 1) })
+      ]),
+      el('p', { klasse: 'route', tekst: routeTekst(i) }),
+      el('div', { klasse: 'knoppen' }, [knop('Ik ben er! 🎄', '?stap=scan', false, true), knop('Naar het overzicht', '?', true)])
+    ]);
+  }
+
+  var camStroom = null;
+  function stopCamera() {
+    if (camStroom) { camStroom.getTracks().forEach(function (t) { t.stop(); }); camStroom = null; }
+  }
+  window.addEventListener('pagehide', stopCamera);
+
+  // Haalt de station-id uit een gescande tekst (een link met ?s=...).
+  function idUitCode(tekst) {
+    var m = /[?&]s=([a-z0-9-]+)/i.exec(String(tekst || ''));
+    return m ? m[1].toLowerCase() : null;
+  }
+
+  function toonScan() {
+    var d = laad();
+    var i = volgendeNr(d);
+    if (i === -1) { window.location.replace('?'); return; }
+    var verwacht = KP.stations[i];
+
+    var tekstVak = el('div', { klasse: 'cam-tekst', tekst: 'Camera wordt gestart…' });
+    var video = el('video', { playsinline: '', muted: '', autoplay: '', 'aria-label': 'Camerabeeld' });
+    video.muted = true;
+    var cam = el('div', { klasse: 'pak-cam' }, [tekstVak, video,
+      el('div', { klasse: 'lint-v' }), el('div', { klasse: 'lint-h' }), el('div', { klasse: 'strik', 'aria-hidden': 'true', tekst: '🎀' })]);
+    var melding = el('p', { klasse: 'melding verborgen', role: 'status', 'aria-live': 'polite' });
+    var hulp = el('details', { klasse: 'uitleg' }, [
+      el('summary', { tekst: 'Lukt het niet? Scan met je camera-app' }),
+      el('p', { tekst: 'Open de gewone camera van je telefoon en richt hem op de QR-code. Tik op de link die verschijnt. Je voortgang blijft bewaard.' })
+    ]);
+
+    scherm([
+      el('span', { klasse: 'label', tekst: '❄ ' + (verwacht.waar || 'Plek ' + (i + 1)) }),
+      cam,
+      el('p', { klasse: 'scanuitleg', tekst: 'Richt de camera op de QR-code.' }),
+      melding,
+      hulp,
+      el('div', { klasse: 'knoppen' }, [knop('Terug', '?stap=onderweg', true)])
+    ]);
+
+    function zeg(t, soort) { melding.textContent = t; melding.className = 'melding ' + soort; }
+    function geenCamera(t) { video.style.display = 'none'; tekstVak.textContent = '📷'; zeg(t, 'info'); hulp.open = true; }
+
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      geenCamera('Deze browser kan de camera niet in de app openen. Scan de code met je camera-app.');
+      return;
+    }
+    var detector = null;
+    if ('BarcodeDetector' in window) { try { detector = new window.BarcodeDetector({ formats: ['qr_code'] }); } catch (e) { detector = null; } }
+    if (!detector && typeof window.jsQR !== 'function') {
+      geenCamera('Scannen in de app werkt niet in deze browser. Scan de code met je camera-app.');
+      return;
+    }
+    var doek = document.createElement('canvas');
+    var ctx = doek.getContext('2d', { willReadFrequently: true });
+    var laatsteMelding = null;
+
+    function gevonden(tekst) {
+      var id = idUitCode(tekst);
+      if (id === verwacht.id) {
+        stopCamera();
+        cam.classList.add('gevonden');
+        window.location.href = '?s=' + encodeURIComponent(id);
+        return true;
+      }
+      if (id === laatsteMelding) return false;
+      laatsteMelding = id;
+      var ander = id && zoekStation(id);
+      if (!ander) zeg('Deze QR-code hoort hier niet bij.', 'fout');
+      else if (laad().klaar[id]) zeg('Deze plek heb je al gehad. Je moet nu naar: ' + (verwacht.waar || 'plek ' + (i + 1)) + '.', 'info');
+      else zeg('Dit is de code van een andere plek. Je moet nu naar: ' + (verwacht.waar || 'plek ' + (i + 1)) + '.', 'info');
+      return false;
+    }
+
+    function kijk() {
+      if (!camStroom) return;
+      if (video.readyState >= 2 && video.videoWidth) {
+        if (detector) {
+          detector.detect(video).then(function (r) {
+            if (r && r.length && gevonden(r[0].rawValue)) return;
+            setTimeout(kijk, 250);
+          }, function () { setTimeout(kijk, 400); });
+          return;
+        }
+        var b = Math.min(640, video.videoWidth), h = Math.round(video.videoHeight * b / video.videoWidth);
+        doek.width = b; doek.height = h;
+        ctx.drawImage(video, 0, 0, b, h);
+        var code = window.jsQR(ctx.getImageData(0, 0, b, h).data, b, h, { inversionAttempts: 'dontInvert' });
+        if (code && gevonden(code.data)) return;
+      }
+      setTimeout(kijk, 250);
+    }
+
+    navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false }).then(function (stroom) {
+      camStroom = stroom;
+      video.srcObject = stroom;
+      var speel = video.play();
+      if (speel && speel.catch) speel.catch(function () { /* autoplay staat aan */ });
+      tekstVak.textContent = '';
+      kijk();
+    }, function () {
+      geenCamera('De camera mag niet worden gebruikt. Geef toestemming en tik op Terug en daarna weer op Ik ben er, of scan met je camera-app.');
+    });
+  }
+
+  // ---------- opdracht (station of finale) ----------
+  function toonOpdracht(o, nr, isFinale) {
+    var d = laad();
+    if (d.klaar[o.id]) { toonKlaar(o, isFinale, d.klaar[o.id]); return; }
+
+    var invoer = el('input', {
+      type: 'text',
+      id: 'antwoord',
+      autocomplete: 'off',
+      autocorrect: 'off',
+      autocapitalize: 'off',
+      spellcheck: 'false',
+      enterkeyhint: 'go',
+      'aria-label': 'Jouw antwoord',
+      placeholder: 'Jouw antwoord'
+    });
+    var melding = el('p', { klasse: 'melding verborgen', role: 'status', 'aria-live': 'polite' });
+    var hintLijst = el('ul', { klasse: 'hints' });
+    var teller = el('p', { klasse: 'teller' });
+
+    function toonHints(aantal) {
+      hintLijst.innerHTML = '';
+      for (var i = 0; i < aantal && i < o.hints.length; i++) {
+        hintLijst.appendChild(el('li', {}, [el('b', { tekst: 'Aanwijzing ' + (i + 1) + ': ' }), o.hints[i]]));
+      }
+      var over = MAX_FOUT - aantal;
+      teller.textContent = aantal === 0 ? '' :
+        (over === 1
+          ? 'Nog één fout antwoord, dan krijg je ' + (isFinale ? 'de oplossing' : 'het getal en de volgende plek') + ' toch.'
+          : 'Nog ' + over + ' foute antwoorden, dan krijg je ' + (isFinale ? 'de oplossing' : 'het getal en de volgende plek') + ' toch.');
+    }
+
+    function zeg(tekst, soort) {
+      melding.textContent = tekst;
+      melding.className = 'melding ' + soort;
+    }
+
+    var formulier = el('form', {
+      onsubmit: function (ev) {
+        ev.preventDefault();
+        var w = invoer.value;
+        var genorm = normaliseer(w);
+        if (!genorm) { zeg('Vul eerst een antwoord in.', 'info'); invoer.focus(); return; }
+
+        var d2 = laad();
+        if (d2.klaar[o.id]) { toonKlaar(o, isFinale, d2.klaar[o.id]); return; }
+
+        if (o.h.indexOf(hashAntwoord(o.id, w)) !== -1) {
+          d2.klaar[o.id] = 'goed';
+          bewaar(d2);
+          toonKlaar(o, isFinale, 'goed');
+          confetti(isFinale ? 140 : 70);
+          return;
+        }
+
+        if (laatsteFout[o.id] === genorm) {
+          zeg('Dat antwoord had je net al geprobeerd.', 'info');
+          return;
+        }
+        laatsteFout[o.id] = genorm;
+
+        var n = (d2.pogingen[o.id] || 0) + 1;
+        d2.pogingen[o.id] = n;
+        if (n >= MAX_FOUT) {
+          d2.klaar[o.id] = 'gegeven';
+          bewaar(d2);
+          toonKlaar(o, isFinale, 'gegeven');
+          return;
+        }
+        bewaar(d2);
+        zeg('Nog niet goed. Er staat een aanwijzing voor je klaar.', 'fout');
+        toonHints(n);
+        invoer.classList.remove('schud'); void invoer.offsetWidth; invoer.classList.add('schud');
+        invoer.select();
+      }
+    }, [invoer, el('button', { type: 'submit', tekst: 'Controleer' })]);
+
+    toonHints(d.pogingen[o.id] || 0);
+
+    var bal = null;
+    if (o.foto) {
+      var beeld = el('div', { klasse: 'beeld', 'aria-hidden': 'true' });
+      beeld.style.backgroundImage = 'url("' + o.foto.replace(/["\\]/g, '') + '")';
+      bal = el('div', { 'aria-hidden': 'true' }, [el('div', { klasse: 'haak' }), el('div', { klasse: 'bal' }, [beeld])]);
+    }
+    var slinger = o.slinger ? maakSlinger(o.slinger) : null;
+
+    scherm([
+      el('span', { klasse: 'label', tekst: isFinale ? '★ Eindopdracht' : '❄ Plek ' + nr + ' van ' + KP.stations.length }),
+      bal,
+      slinger,
+      el('h2', { tekst: o.titel }),
+      el('div', { klasse: 'vraag opdracht', tekst: o.vraag }),
+      formulier,
+      melding,
+      hintLijst,
+      teller,
+      el('div', { klasse: 'knoppen' }, [knop('Naar het overzicht', '?', true)])
+    ]);
+    if (o.foto || o.slinger) inhoud.className = 'met-foto';
+    if (o.achtergrond === 'zilverballen') {
+      inhoud.className += ' zilver';
+      inhoud.insertBefore(maakZilverballen(), inhoud.firstChild);
+      var label = inhoud.querySelector('.label');
+      label.parentNode.insertBefore(el('div', { klasse: 'ballen-ruimte', 'aria-hidden': 'true' }), label.nextSibling);
+    }
+  }
+
+  function toonKlaar(o, isFinale, hoe) {
+    var d = laad();
+    var kop = hoe === 'goed'
+      ? 'Goed zo!'
+      : 'Geen nood, hier is ' + (isFinale ? 'de oplossing' : 'het toch') + '.';
+
+    if (isFinale) {
+      scherm([
+        el('h2', { tekst: kop }),
+        el('div', { klasse: 'eind' }, [el('span', { klasse: 'pakje', 'aria-hidden': 'true', tekst: '🎁' }), o.tekst]),
+        el('div', { klasse: 'knoppen' }, [knop('Naar het overzicht', '?', true)])
+      ]);
+      return;
+    }
+
+    var knoppen = [];
+    if (allesKlaar(d) && !d.klaar[FINALE_ID]) knoppen.push(knop('★ Naar de eindopdracht', '?s=' + FINALE_ID, false, true));
+    else if (!allesKlaar(d)) knoppen.push(knop('Op naar de volgende plek 🎄', '?stap=onderweg', false, true));
+    knoppen.push(knop('Naar het overzicht', '?', true));
+
+    scherm([
+      el('h2', { tekst: kop }),
+      el('div', { klasse: 'getal-groot' }, [el('span', { tekst: 'Jouw getal' }), el('strong', { tekst: String(o.getal) })]),
+      allesKlaar(d) ? el('div', { klasse: 'plek' }, [el('b', { tekst: 'Volgende stap' }), o.plek]) : null,
+      el('div', { klasse: 'knoppen' }, knoppen)
+    ]);
+  }
+
+  // ---------- start ----------
+  function start() {
+    if (!KP || !KP.stations) {
+      scherm([el('p', { klasse: 'melding fout', tekst: 'De opdrachten konden niet worden geladen. Probeer de pagina opnieuw te openen.' })]);
+      return;
+    }
+    document.getElementById('kop').textContent = KP.titel;
+    document.getElementById('ondertitel').textContent = 'Fijne feestdagen';
+    document.title = KP.titel;
+    document.body.classList.remove('slot');
+
+    var params = new URLSearchParams(window.location.search);
+
+    if (params.has('reset')) {
+      if (window.confirm('Alle voortgang op dit apparaat wissen?')) {
+        try { window.localStorage.removeItem(SLEUTEL); window.localStorage.removeItem(WW_SLEUTEL); } catch (e) { /* niets */ }
+        geheugen = null;
+      }
+      window.location.replace(window.location.pathname);
+      return;
+    }
+
+    var stap = params.get('stap');
+    if (stap === 'onderweg') { toonOnderweg(); return; }
+    if (stap === 'scan') { toonScan(); return; }
+
+    var id = (params.get('s') || '').toLowerCase().trim();
+    if (!id) { toonBegin(); return; }
+
+    if (id === FINALE_ID) {
+      var d = laad();
+      if (!allesKlaar(d) && !d.klaar[FINALE_ID]) {
+        scherm([
+          el('h2', { tekst: 'Nog even geduld' }),
+          el('p', { tekst: 'De eindopdracht komt pas als je alle ' + telwoord(KP.stations.length) + ' getallen hebt. Je hebt er nu ' + aantalKlaar(d) + '.' }),
+          el('div', { klasse: 'knoppen' }, [knop('Naar het overzicht', '?')])
+        ]);
+        return;
+      }
+      toonOpdracht(KP.finale, 0, true);
+      return;
+    }
+
+    var gevonden = zoekStation(id);
+    if (!gevonden) {
+      scherm([
+        el('h2', { tekst: 'Onbekende code' }),
+        el('p', { tekst: 'Deze QR-code hoort hier niet bij, of hij is niet goed gescand. Probeer het nog eens.' }),
+        el('div', { klasse: 'knoppen' }, [knop('Naar het overzicht', '?')])
+      ]);
+      return;
+    }
+    toonOpdracht(gevonden.s, gevonden.nr, false);
+  }
+
+  // ---------- slot: eerst het wachtwoord ----------
+  function ontsleutel(wachtwoord) {
+    var V = window.KPV;
+    return sleutelUitWachtwoord(wachtwoord, uitB64(V.zout)).then(function (sleutel) {
+      return crypto.subtle.decrypt({ name: 'AES-GCM', iv: uitB64(V.iv) }, sleutel, uitB64(V.data));
+    }).then(function (platte) { return JSON.parse(new TextDecoder().decode(platte)); });
+  }
+
+  function binnen(kp, wachtwoord) {
+    KP = kp;
+    try { window.localStorage.setItem(WW_SLEUTEL, wachtwoord); } catch (e) { /* dan elke keer opnieuw */ }
+    sneeuw();
+    start();
+  }
+
+  function toonSlot() {
+    var veld = el('input', { type: 'password', id: 'wachtwoord', autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off',
+      spellcheck: 'false', enterkeyhint: 'go', 'aria-label': 'Wachtwoord', placeholder: 'Wachtwoord' });
+    var knopje = el('button', { type: 'submit', tekst: 'Open' });
+    var melding = el('p', { klasse: 'melding verborgen', role: 'status', 'aria-live': 'polite' });
+    var form = el('form', {
+      onsubmit: function (ev) {
+        ev.preventDefault();
+        var ww = veld.value;
+        if (!normaliseer(ww)) { veld.focus(); return; }
+        knopje.disabled = true;
+        melding.className = 'melding info'; melding.textContent = 'Even controleren…';
+        ontsleutel(ww).then(function (kp) { binnen(kp, ww); }, function () {
+          knopje.disabled = false;
+          melding.className = 'melding fout'; melding.textContent = 'Dat wachtwoord klopt niet.';
+          veld.classList.remove('schud'); void veld.offsetWidth; veld.classList.add('schud');
+          veld.select();
+        });
+      }
+    }, [veld, knopje]);
+    scherm([el('h2', { tekst: 'Welkom' }), el('p', { tekst: 'Vul het wachtwoord in.' }), form, melding]);
+  }
+
+  function openen() {
+    if (!window.KPV || !window.crypto || !window.crypto.subtle) {
+      scherm([el('p', { klasse: 'melding fout', tekst: 'Deze pagina kan niet worden geopend. Probeer het opnieuw of gebruik een andere browser.' })]);
+      return;
+    }
+    var bewaard = null;
+    try { bewaard = window.localStorage.getItem(WW_SLEUTEL); } catch (e) { /* niets */ }
+    if (!bewaard) { toonSlot(); return; }
+    ontsleutel(bewaard).then(function (kp) { binnen(kp, bewaard); }, function () {
+      try { window.localStorage.removeItem(WW_SLEUTEL); } catch (e) { /* niets */ }
+      toonSlot();
+    });
+  }
+
+  openen();
+})();
+</script>
+</body>
+</html>
